@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop AENT - Tool & Token</title>
+    <style>
+        /* Reset CSS */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #0a0a0a;
+            color: #e0e0e0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            background-image: radial-gradient(circle at 10% 20%, rgba(50, 50, 50, 0.2) 0%, transparent 50%);
+        }
+
+        /* Container chính */
+        .container {
+            max-width: 900px;
+            width: 100%;
+            background: #141414;
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+            border: 1px solid #2a2a2a;
+            transition: all 0.3s ease;
+        }
+
+        /* Header + Avatar */
+        .header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 1px solid #222;
+            padding-bottom: 25px;
+        }
+
+        .avatar-wrapper {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid #333;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+            margin-bottom: 15px;
+            transition: transform 0.3s;
+        }
+
+        .avatar-wrapper:hover {
+            transform: scale(1.05);
+            border-color: #555;
+        }
+
+        .avatar-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .shop-name {
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: 4px;
+            background: linear-gradient(135deg, #ffffff, #888888);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 2px 10px rgba(255,255,255,0.1);
+            margin-bottom: 5px;
+        }
+
+        .owner-tag {
+            font-size: 1rem;
+            color: #888;
+            letter-spacing: 2px;
+            border: 1px solid #333;
+            padding: 4px 16px;
+            border-radius: 20px;
+            display: inline-block;
+            background: #1a1a1a;
+        }
+
+        /* Danh sách sản phẩm */
+        .product-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .product-item {
+            background: #1a1a1a;
+            border: 1px solid #2a2a2a;
+            border-radius: 16px;
+            padding: 20px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+        }
+
+        .product-item:hover {
+            border-color: #444;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.5), inset 0 0 10px rgba(255,255,255,0.02);
+            transform: translateY(-2px);
+        }
+
+        .product-info {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .product-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #f0f0f0;
+        }
+
+        .product-desc {
+            font-size: 0.9rem;
+            color: #888;
+        }
+
+        /* --- PHẦN NÚT MUA HÀNG MỚI --- */
+        .product-price {
+            background: #252525;
+            padding: 6px 16px;
+            border-radius: 30px;
+            border: 1px solid #3a3a3a;
+            white-space: nowrap;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .product-price a {
+            color: #d4d4d4;
+            text-decoration: none;
+            display: block;
+            font-weight: bold;
+        }
+
+        .product-price:hover {
+            background: #5865F2; /* Màu xanh tím của Discord */
+            border-color: #5865F2;
+            box-shadow: 0 0 15px rgba(88, 101, 242, 0.4);
+            transform: scale(1.05);
+        }
+
+        .product-price:hover a {
+            color: #ffffff;
+        }
+        /* --------------------------- */
+
+        .nested-group {
+            background: #111;
+            border-radius: 12px;
+            padding: 15px 20px;
+            margin-top: 5px;
+            border-left: 3px solid #555;
+        }
+
+        .nested-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .nested-item {
+            background: #1f1f1f;
+            padding: 10px 15px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            border: 1px solid #2a2a2a;
+        }
+
+        .nested-item:hover {
+            border-color: #555;
+        }
+
+        .price-range {
+            color: #aaa;
+            font-weight: 500;
+        }
+
+        /* Responsive cho mobile */
+        @media (max-width: 600px) {
+            .container { padding: 20px; }
+            .product-item { flex-direction: column; align-items: flex-start; gap: 10px; }
+            .product-price { align-self: flex-start; }
+            .nested-grid { grid-template-columns: 1fr; }
+            .shop-name { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Phần Header & Avatar -->
+        <div class="header">
+            <div class="avatar-wrapper">
+                <!-- Lưu ý: Để ảnh 'avt.jpg' cùng thư mục -->
+                <img src="avt.jpg" alt="Shop AENT Avatar">
+            </div>
+            <h1 class="shop-name">SHOP AENT</h1>
+            <div class="owner-tag">OWER : Nerro On Top</div>
+        </div>
+
+        <!-- Danh sách sản phẩm -->
+        <div class="product-grid">
+            
+            <!-- Sản phẩm 1 -->
+            <div class="product-item">
+                <div class="product-info">
+                    <span class="product-title">Tool Xả Đa Token</span>
+                    <span class="product-desc">Công cụ xả token mạnh mẽ</span>
+                </div>
+                <div class="product-price">
+                    <a href="https://discord.gg/5BCK4xnQe" target="_blank">💳 Mua: 150k</a>
+                </div>
+            </div>
+
+            <!-- Sản phẩm 2 -->
+            <div class="product-item">
+                <div class="product-info">
+                    <span class="product-title">Tool Join Token</span>
+                    <span class="product-desc">Hỗ trợ join token nhanh chóng</span>
+                </div>
+                <div class="product-price">
+                    <a href="https://discord.gg/5BCK4xnQe" target="_blank">💳 Mua: 150 - 200k</a>
+                </div>
+            </div>
+
+            <!-- Sản phẩm 3 -->
+            <div class="product-item">
+                <div class="product-info">
+                    <span class="product-title">Tool Nhây Mes Full Chức Năng</span>
+                    <span class="product-desc">Tính năng full, tối ưu hiệu suất</span>
+                </div>
+                <div class="product-price">
+                    <a href="https://discord.gg/5BCK4xnQe" target="_blank">💳 Mua: 100k</a>
+                </div>
+            </div>
+
+            <!-- Sản phẩm 4: Token -->
+            <div class="product-item nested-group">
+                <div class="product-info" style="width: 100%;">
+                    <span class="product-title">Token Chia Loại</span>
+                    <span class="product-desc">Phân loại theo nhu cầu sử dụng</span>
+                    
+                    <div class="nested-grid">
+                        <div class="nested-item">
+                            <span>Token Bth</span>
+                            <span class="price-range">400đ - 1k</span>
+                        </div>
+                        <div class="nested-item">
+                            <span>Token Set Full</span>
+                            <span class="price-range">600đ - 1.5k</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-price" style="margin-top: 10px; align-self: flex-end;">
+                    <a href="https://discord.gg/5BCK4xnQe" target="_blank">💳 Mua Token</a>
+                </div>
+            </div>
+
+            <!-- Sản phẩm 5 -->
+            <div class="product-item">
+                <div class="product-info">
+                    <span class="product-title">Gif Pannel Sever Decor</span>
+                    <span class="product-desc">Decor server ấn tượng với gif chất lượng</span>
+                </div>
+                <div class="product-price">
+                    <a href="https://discord.gg/5BCK4xnQe" target="_blank">💳 Mua: 5k - 10k</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>
